@@ -43,11 +43,6 @@ return {
 							url = "",
 						},
 						schemas = {
-							-- Kubernetes (catch-all for unmatched yaml)
-							["https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.31.0-standalone-strict/all.json"] = {
-								"*.yaml",
-								"*.yml",
-							},
 							-- Helm
 							["https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/chart.json"] = "Chart.yaml",
 							["https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/helmvalues.json"] = {

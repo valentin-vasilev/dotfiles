@@ -38,7 +38,7 @@ return {
 					"yamlls",
 				},
 				automatic_enable = {
-					exclude = { "lua_ls", "gopls", "ruff", "pyright" },
+					exclude = { "lua_ls", "gopls", "ruff", "pyright", "yamlls" },
 				},
 			})
 		end,
