@@ -85,7 +85,7 @@ return {
 			default = { "lsp", "snippets", "path", "buffer" },
 			per_filetype = {
 				markdown = { "path", "snippets", "buffer" },
-				yaml = { "path", "snippets", "buffer" },
+				yaml = { "lsp", "path", "snippets", "buffer" },
 				json = { "path", "snippets", "buffer" },
 			},
 			providers = {
