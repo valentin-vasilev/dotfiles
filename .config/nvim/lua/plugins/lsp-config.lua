@@ -154,17 +154,6 @@ return {
 			})
 			vim.lsp.enable({ "helm_ls" })
 
-			vim.lsp.config("yamlls", {
-				settings = {
-					yaml = {
-						schemas = {
-							["https://raw.githubusercontent.com/argoproj/argo-workflows/master/api/jsonschema/schema.json"] = "templates/**/*workflow*.yaml",
-						},
-					},
-				},
-			})
-			vim.lsp.enable({ "yamlls" })
-
 			vim.lsp.config("groovyls", {
 				capabilities = capabilities,
 				cmd = { "groovy-language-server" },
