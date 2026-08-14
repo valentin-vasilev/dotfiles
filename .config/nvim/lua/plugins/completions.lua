@@ -82,13 +82,18 @@ return {
 			},
 		},
 		sources = {
-			default = { "lsp", "snippets", "path", "buffer" },
+			default = { "lazydev", "lsp", "snippets", "path", "buffer" },
 			per_filetype = {
 				markdown = { "path", "snippets", "buffer" },
 				yaml = { "lsp", "path", "snippets", "buffer" },
-				json = { "path", "snippets", "buffer" },
+				json = { "lsp", "path", "snippets", "buffer" },
 			},
 			providers = {
+				lazydev = {
+					name = "LazyDev",
+					module = "lazydev.integrations.blink",
+					score_offset = 100,
+				},
 				lsp = {
 					name = "lsp",
 					enabled = true,

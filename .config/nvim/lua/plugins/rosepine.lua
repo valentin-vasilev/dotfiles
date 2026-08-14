@@ -52,6 +52,9 @@ return {
 				h6 = "foam",
 			},
 			highlight_groups = {
+				-- Folds
+				Folded = { fg = "pine", bg = "overlay", bold = true },
+
 				-- Search highlight groups
 				Search = { fg = "none", bg = "love", blend = 30, inherit = false },
 				IncSearch = { fg = "none", bg = "love", blend = 30, inherit = false },

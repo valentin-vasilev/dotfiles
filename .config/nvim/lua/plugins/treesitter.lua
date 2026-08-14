@@ -25,9 +25,13 @@ return {
 			})
 
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "yaml", "helm" },
-				callback = function()
-					require("treesitter-context").enable()
+				callback = function(args)
+					local ft = vim.bo[args.buf].filetype
+					if ft == "yaml" or ft == "helm" then
+						require("treesitter-context").enable()
+					else
+						require("treesitter-context").disable()
+					end
 				end,
 			})
 		end,

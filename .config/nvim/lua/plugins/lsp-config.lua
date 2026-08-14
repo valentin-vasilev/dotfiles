@@ -3,12 +3,6 @@ return {
 		-- [[ Install and config mason ]]
 		"williamboman/mason.nvim",
 		lazy = false,
-		opts = {
-			ensure_installed = {
-				"pyright",
-				"ruff",
-			},
-		},
 		config = function()
 			require("mason").setup({
 				ui = {
@@ -82,7 +76,7 @@ return {
 			})
 			vim.lsp.enable({ "dockerls" })
 
-			vim.lsp.config("luals", {
+			vim.lsp.config("lua_ls", {
 				capabilities = capabilities,
 			})
 
@@ -90,7 +84,7 @@ return {
 				capabilities = capabilities,
 			})
 
-			vim.lsp.enable({ "luals" })
+			vim.lsp.enable({ "lua_ls" })
 
 			vim.lsp.config("pyright", {
 				capabilities = capabilities,
@@ -142,6 +136,7 @@ return {
 			vim.lsp.enable({ "golangci_lint_ls" })
 
 			vim.lsp.config("helm_ls", {
+				capabilities = capabilities,
 				settings = {
 					["helm-ls"] = {
 						yamlls = {
@@ -150,7 +145,13 @@ return {
 					},
 				},
 				filetypes = { "helm" },
-				root_dir = require("lspconfig.util").root_pattern("Chart.yaml"),
+				root_dir = function(bufnr, on_dir)
+					local fname = vim.api.nvim_buf_get_name(bufnr)
+					local root = vim.fs.dirname(
+						vim.fs.find({ "Chart.yaml" }, { path = fname, upward = true })[1]
+					)
+					if root then on_dir(root) end
+				end,
 			})
 			vim.lsp.enable({ "helm_ls" })
 
@@ -158,9 +159,17 @@ return {
 				capabilities = capabilities,
 				cmd = { "groovy-language-server" },
 				filetypes = { "groovy" },
-				root_dir = require("lspconfig.util").root_pattern("settings.gradle", "build.gradle", ".git"),
+				root_dir = function(bufnr, on_dir)
+					local fname = vim.api.nvim_buf_get_name(bufnr)
+					local root = vim.fs.dirname(
+						vim.fs.find({ "settings.gradle", "build.gradle", ".git" }, { path = fname, upward = true })[1]
+					)
+					if root then on_dir(root) end
+				end,
 			})
 			vim.lsp.enable({ "groovyls" })
+
+			require("val.yaml").setup(capabilities)
 		end,
 	},
 }

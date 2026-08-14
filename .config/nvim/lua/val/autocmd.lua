@@ -19,6 +19,35 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "yaml", "helm" },
+	callback = function(args)
+		vim.opt_local.foldmethod = "expr"
+		vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		vim.opt_local.foldlevel = 1
+		vim.opt_local.foldlevelstart = 1
+		vim.opt_local.foldenable = true
+		vim.opt_local.foldtext = "v:lua.require('val.foldtext')()"
+		vim.opt_local.fillchars:append({ fold = " " })
+	end,
+})
+
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	pattern = { "*.yaml", "*.yml" },
+	callback = function(args)
+		if vim.bo[args.buf].filetype ~= "yaml" and vim.bo[args.buf].filetype ~= "helm" then
+			return
+		end
+		vim.opt_local.foldmethod = "expr"
+		vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		vim.opt_local.foldlevel = 1
+		vim.opt_local.foldlevelstart = 1
+		vim.opt_local.foldenable = true
+		vim.opt_local.foldtext = "v:lua.require('val.foldtext')()"
+		vim.opt_local.fillchars:append({ fold = " " })
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "markdown", "text", "gitcommit" },
 	callback = function()
 		vim.opt_local.spell = true
@@ -70,7 +99,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 		local mark = vim.api.nvim_buf_get_mark(event.buf, '"')
 		local line_count = vim.api.nvim_buf_line_count(event.buf)
 
-		if mark[1] > 1 and mark[1] <= line_count then
+		if mark[1] > 0 and mark[1] <= line_count then
 			pcall(vim.api.nvim_win_set_cursor, 0, mark)
 		end
 	end,

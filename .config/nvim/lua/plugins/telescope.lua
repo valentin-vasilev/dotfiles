@@ -1,5 +1,3 @@
-local telescope = require("telescope")
-
 return {
 	{
 		"nvim-telescope/telescope.nvim",
@@ -14,6 +12,7 @@ return {
 			"nvim-tree/nvim-web-devicons",
 		},
 		config = function()
+			local telescope = require("telescope")
 			telescope.setup({
 				defaults = {
 					mappings = {
