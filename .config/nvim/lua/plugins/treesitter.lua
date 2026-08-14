@@ -14,6 +14,25 @@ return {
 		end,
 	},
 	{
+		"nvim-treesitter/nvim-treesitter-context",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		lazy = false,
+		config = function()
+			require("treesitter-context").setup({
+				enable = false,
+				max_lines = 4,
+				trim_scope = "outer",
+			})
+
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = { "yaml", "helm" },
+				callback = function()
+					require("treesitter-context").enable()
+				end,
+			})
+		end,
+	},
+	{
 		"nvim-treesitter/nvim-treesitter-textobjects",
 		branch = "main",
 		lazy = false,

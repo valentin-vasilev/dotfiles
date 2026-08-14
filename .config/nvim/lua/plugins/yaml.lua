@@ -23,12 +23,14 @@ return {
 			vim.lsp.config("yamlls", {
 				capabilities = capabilities,
 				filetypes = { "yaml" },
-				root_dir = function(fname)
+				root_dir = function(bufnr, on_dir)
+					local fname = vim.api.nvim_buf_get_name(bufnr)
 					if is_helm_chart(fname) then
-						return nil
+						return
 					end
-					return vim.fs.dirname(vim.fs.find({ ".git" }, { path = fname, upward = true })[1])
-						or vim.fn.getcwd()
+					local root = vim.fs.dirname(vim.fs.find({ ".git" }, { path = fname, upward = true })[1])
+						or vim.fn.fnamemodify(fname, ":h")
+					on_dir(root)
 				end,
 				settings = {
 					yaml = {
@@ -43,6 +45,11 @@ return {
 							url = "",
 						},
 						schemas = {
+							-- Kubernetes — all resource types via direct schema URL
+							["https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.31.0-standalone-strict/all.json"] = {
+								"**/*.yaml",
+								"**/*.yml",
+							},
 							-- Helm
 							["https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/chart.json"] = "Chart.yaml",
 							["https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/helmvalues.json"] = {

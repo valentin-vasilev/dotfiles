@@ -13,6 +13,8 @@ vim.opt.expandtab = true
 vim.opt.tabstop = 2
 vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
+vim.opt.smartindent = true
+vim.opt.autoindent = true
 
 -- Make line numbers default
 vim.opt.number = true
@@ -39,7 +41,15 @@ vim.opt.smartcase = true
 vim.opt.splitright = true
 
 -- Scroll off
-vim.opt.scrolloff = 18
+vim.opt.scrolloff = 15
+vim.opt.sidescrolloff = 10
+
+vim.opt.showmatch = true
+vim.opt.swapfile = false
+vim.opt.autoread = true
+vim.opt.autowrite = false
+vim.opt.cursorline = true
+-- vim.opt.colorcolumn = "100"
 
 -- Decrease update time
 vim.opt.updatetime = 250

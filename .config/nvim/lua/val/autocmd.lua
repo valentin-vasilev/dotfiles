@@ -11,9 +11,10 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = "helm",
-	callback = function()
-		vim.treesitter.start(0, "yaml")
+	pattern = { "helm", "yaml" },
+	callback = function(args)
+		local parser = vim.bo[args.buf].filetype == "helm" and "helm" or "yaml"
+		vim.treesitter.start(args.buf, parser)
 	end,
 })
 
@@ -52,5 +53,25 @@ vim.api.nvim_create_autocmd("FileType", {
 			buffer = true,
 			desc = "Create file and open outside netrw",
 		})
+	end,
+})
+
+local group = vim.api.nvim_create_augroup("RestoreCursorPosition", { clear = true })
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+	group = group,
+	callback = function(event)
+		local bt = vim.bo[event.buf].buftype
+
+		if bt ~= "" then
+			return
+		end
+
+		local mark = vim.api.nvim_buf_get_mark(event.buf, '"')
+		local line_count = vim.api.nvim_buf_line_count(event.buf)
+
+		if mark[1] > 1 and mark[1] <= line_count then
+			pcall(vim.api.nvim_win_set_cursor, 0, mark)
+		end
 	end,
 })

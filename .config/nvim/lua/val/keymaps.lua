@@ -71,3 +71,10 @@ local function toggle_qf()
 end
 
 vim.api.nvim_create_user_command("Ctoggle", toggle_qf, {})
+
+vim.keymap.set("n", "<leader>R", function()
+	local session = vim.fn.stdpath("state") .. "/restart.vim"
+
+	vim.cmd("silent! mksession! " .. vim.fn.fnameescape(session))
+	vim.cmd("restart source " .. vim.fn.fnameescape(session))
+end, { desc = "Restart Neovim preserving session" })

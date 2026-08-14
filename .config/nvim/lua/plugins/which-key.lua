@@ -88,8 +88,18 @@ return {
 		-- diagnostics keymaps
 		wk.add({
 			{ "<leader>d", icon = "󰁨 ", group = "diagnostics" },
-			{ "<leader>dn", icon = "󱖘 ", "<cmd>lua vim.diagnostic.goto_next()<cr>", desc = "diagnostics next" },
-			{ "<leader>dp", icon = "󱖚 ", "<cmd>lua vim.diagnostic.goto_prev()<cr>", desc = "diagnostics previous" },
+			{
+				"<leader>dn",
+				icon = "󱖘 ",
+				"<cmd>lua vim.diagnostic.jump({ count = 1, float = true })<cr>",
+				desc = "diagnostics next",
+			},
+			{
+				"<leader>dp",
+				icon = "󱖚 ",
+				"<cmd>lua vim.diagnostic.jump({ count = -1, float = true })<cr>",
+				desc = "diagnostics previous",
+			},
 		})
 		-- gitops keymaps [gitsigns and neogit]
 		wk.add({
@@ -121,8 +131,9 @@ return {
 				desc = "git status neogit",
 				remap = false,
 			},
-			{ "<leader>gn", "<cmd>lua require('gitsigns').next_hunk()<cr>", desc = "next hunk" },
-			{ "<leader>gp", "<cmd>lua require('gitsigns').preview_hunk()<cr>", desc = "preview hunk" },
+			{ "<leader>gn", "<cmd>lua require('gitsigns').nav_hunk('next')<cr>", desc = "next hunk" },
+			{ "<leader>gp", "<cmd>lua require('gitsigns').nav_hunk('prev')<cr>", desc = "previous hunk" },
+			{ "<leader>gv", "<cmd>lua require('gitsigns').preview_hunk()<cr>", desc = "preview hunk" },
 			{ "<leader>gr", "<cmd>lua require('gitsigns').reset_hunk()<cr>", desc = "reset hunk" },
 			{ "<leader>gs", "<cmd>lua require('gitsigns').stage_hunk()<cr>", desc = "stage hunk" },
 			{ "<leader>gu", "<cmd>lua require('gitsigns').undo_stage_hunk()<cr>", desc = "undo stage hunk" },
