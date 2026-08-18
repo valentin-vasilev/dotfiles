@@ -8,7 +8,7 @@ if [[ -z "$CONTENT" ]]; then
 fi
 
 URL_RE='https?://[[:alnum:]_.~:/?#@!$&()*+,;=%-]+'
-PATH_RE='/[[:alnum:]_.][[:alnum:]_./:-]*(/[[:alnum:]_.][[:alnum:]_./:-]*)+'
+PATH_RE='/[[:alnum:]_.][[:alnum:]_./:-]*(/[[:alnum:]_.][[:alnum:]_./:-]*)+|\$[A-Z_][A-Z0-9_]*/[[:alnum:]_.][[:alnum:]_./:-]*'
 HASH_RE='\b[0-9a-f]{40}\b|\b[0-9a-f]{7,12}\b'
 IP_RE='\b([0-9]{1,3}\.){3}[0-9]{1,3}\b'
 K8S_RE='\b[a-z][a-z0-9]*(-[a-z0-9]+)*-[a-z0-9]*[0-9][a-z0-9]*(-[a-z0-9]+)*\b|\b[a-z][a-z0-9-]+-[a-z0-9]*[0-9][a-z0-9]{3,9}-[a-z0-9]*[0-9][a-z0-9]{2,4}\b'
@@ -56,7 +56,8 @@ if [[ "$TAG" == "[URL]" ]]; then
   VALUE=$(printf '%s' "$VALUE" | sed 's/[.,;:"'"'"')]*$//')
   open "$VALUE"
 elif [[ "$TAG" == "[PATH]" ]]; then
-  tmux new-window nvim "$VALUE"
+  EXPANDED=$(printf '%s' "$VALUE" | envsubst)
+  tmux new-window nvim "$EXPANDED"
 elif [[ "$TAG" == "[HASH]" || "$TAG" == "[IP]" || "$TAG" == "[K8S]" ]]; then
   printf '%s' "$VALUE" | pbcopy
   tmux display-message -d 3000 "Copied: $VALUE"
