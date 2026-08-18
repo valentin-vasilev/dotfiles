@@ -11,3 +11,4 @@ hai/
 .config/k9s/screen-dumps
 .config/yazi/keymap.toml*
 .config/yazi/yazi.toml*
+.config/tmux/plugins/
