@@ -42,7 +42,7 @@ return {
 			{ "<leader>bc", "<cmd>close<cr>", desc = "buffer close" },
 			{ "<leader>bn", "<cmd>bn<cr>", desc = "buffer next" },
 			{ "<leader>bp", "<cmd>bp<cr>", desc = "buffer previous" },
-			{ "<leader>br", "<cmd>edit<cr>", noremap = true, silent = true, desc = "reload buffer" },
+			{ "<leader>br", "<cmd>edit<cr>", noremap = true, silent = true, desc = "buffer reload" },
 		})
 		-- yank keymaps
 		wk.add({

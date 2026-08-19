@@ -77,4 +77,10 @@ vim.keymap.set("n", "<leader>R", function()
 
 	vim.cmd("silent! mksession! " .. vim.fn.fnameescape(session))
 	vim.cmd("restart source " .. vim.fn.fnameescape(session))
-end, { desc = "Restart Neovim preserving session" })
+end, { desc = "restart Neovim preserving session" })
+
+vim.keymap.set("n", "<leader>yp", function()
+	local path = vim.fn.expand("%:p")
+	vim.fn.setreg("+", path)
+	vim.notify("Copied: " .. path)
+end, { desc = "yank absolute path of current buffer" })
