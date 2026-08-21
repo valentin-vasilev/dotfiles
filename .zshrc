@@ -66,6 +66,8 @@ zstyle ':completion:*' menu select
 source <(kubectl completion zsh)
 source <(switcher completion zsh)
 
+compdef kubecolor=kubectl
+
 # ============================================================================
 # 6. ZSH PLUGINS - BEFORE FZF (IMPORTANT!)
 # ============================================================================
@@ -153,6 +155,8 @@ source "$HOME/.zsh/fzf-tab/fzf-tab.plugin.zsh"
 
 alias sz="source ~/.zshrc"
 alias c="clear"
+alias kubectl="kubecolor"
+alias kubectl="kubecolor"
 alias k="kubectl"
 alias ls="ls --color=always"
 alias ll="ls -lF -G"
