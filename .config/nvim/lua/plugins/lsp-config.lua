@@ -32,7 +32,7 @@ return {
 					"yamlls",
 				},
 				automatic_enable = {
-					exclude = { "lua_ls", "gopls", "ruff", "pyright", "yamlls" },
+					exclude = { "lua_ls", "gopls", "ruff", "basedpyright", "yamlls" },
 				},
 			})
 		end,
@@ -45,6 +45,7 @@ return {
 		config = function()
 			require("mason-tool-installer").setup({
 				ensure_installed = {
+					"basedpyright",
 					"black",
 					"goimports",
 					"hadolint",
@@ -86,22 +87,25 @@ return {
 
 			vim.lsp.enable({ "lua_ls" })
 
-			vim.lsp.config("pyright", {
+			vim.lsp.config("basedpyright", {
 				capabilities = capabilities,
 				settings = {
-					pyright = {
-						-- Using Ruff's import organizer
+					basedpyright = {
 						disableOrganizeImports = true,
-					},
-					python = {
+						disableDiagnostics = true,
 						analysis = {
-							-- Ignore all files for analysis to exclusively use Ruff for linting
-							ignore = { "*" },
+							typeCheckingMode = "basic",
+							inlayHints = {
+								variableTypes = true,
+								functionReturnTypes = true,
+								parameterTypes = true,
+								callArgumentNames = true,
+							},
 						},
 					},
 				},
 			})
-			vim.lsp.enable({ "pyright" })
+			vim.lsp.enable({ "basedpyright" })
 
 			vim.lsp.config("ruff", {
 				capabilities = capabilities,
@@ -110,6 +114,18 @@ return {
 
 			vim.lsp.config("gopls", {
 				capabilities = capabilities,
+				settings = {
+					gopls = {
+						hints = {
+							assignVariableTypes = true,
+							compositeLiteralFields = true,
+							constantValues = true,
+							functionTypeParameters = true,
+							parameterNames = true,
+							rangeVariableTypes = true,
+						},
+					},
+				},
 			})
 			vim.lsp.enable({ "gopls" })
 

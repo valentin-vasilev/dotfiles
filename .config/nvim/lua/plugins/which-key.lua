@@ -82,8 +82,22 @@ return {
 		wk.add({
 			{ "<leader>l", icon = " ", group = "lsp" },
 			{ "<leader>la", icon = " ", "<cmd>lua vim.lsp.buf.code_action()<cr>", desc = "code action" },
-			{ "<leader>lh", icon = "󰘥 ", "<cmd>lua vim.lsp.buf.hover()<cr>", desc = "hover" },
+			{ "<leader>lh", icon = "󰘥 ", "<cmd>lua vim.lsp.buf.hover({ border = 'rounded' })<cr>", desc = "hover" },
 			{ "<leader>lr", icon = "󱖘 ", "<cmd>lua vim.lsp.buf.rename()<cr>", desc = "rename" },
+			{
+				"<leader>ls",
+				icon = "󰘥 ",
+				"<cmd>lua vim.lsp.buf.signature_help({ border = 'rounded' })<cr>",
+				desc = "signature help",
+			},
+			{
+				"<leader>li",
+				icon = " ",
+				function()
+					vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+				end,
+				desc = "toggle inlay hints",
+			},
 		})
 		-- diagnostics keymaps
 		wk.add({
