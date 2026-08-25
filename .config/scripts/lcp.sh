@@ -11,7 +11,7 @@ cleanup() {
   rm -rf "$TMP_DIR"
   rm -f "$DOWNLOAD_DIR/$ARCHIVE_NAME"
 }
-trap cleanup EXIT
+trap '[ $? -eq 0 ] && cleanup' EXIT
 
 ARCHIVE_PATH="$DOWNLOAD_DIR/$ARCHIVE_NAME"
 
@@ -26,8 +26,7 @@ if ! unzip -q "$ARCHIVE_PATH" -d "$TMP_DIR"; then
 fi
 
 if [[ ! -d "$DEST_DIR" ]]; then
-  echo "Error: Destination directory does not exist: $DEST_DIR" >&2
-  exit 1
+  mkdir -p "$DEST_DIR"
 fi
 
 if ! cp -a "$TMP_DIR"/archive/landscape/generated/. "$DEST_DIR"/; then
