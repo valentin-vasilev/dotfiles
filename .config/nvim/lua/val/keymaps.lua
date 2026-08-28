@@ -76,12 +76,7 @@ end
 
 vim.api.nvim_create_user_command("Ctoggle", toggle_qf, {})
 
-vim.keymap.set("n", "<leader>R", function()
-	local session = vim.fn.stdpath("state") .. "/restart.vim"
-
-	vim.cmd("silent! mksession! " .. vim.fn.fnameescape(session))
-	vim.cmd("restart source " .. vim.fn.fnameescape(session))
-end, { desc = "restart Neovim preserving session" })
+vim.keymap.set("n", "<leader>R", "<cmd>restart<cr>", { desc = "restart Neovim preserving session" })
 
 vim.keymap.set("n", "<leader>yp", function()
 	local path = vim.fn.expand("%:p")
