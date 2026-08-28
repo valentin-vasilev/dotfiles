@@ -1,0 +1,6 @@
+config:
+  show-name: false
+
+icons:
+  claude: ""
+  2.1.210: ""
