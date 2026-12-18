@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Pick a Go standard library package
 packages=$(go list std | sort)
-selected_pkg=$(echo "$packages" | fzf --prompt="Go package > ")
+selected_pkg=$(echo "$packages" | fzf --prompt="Go package > " --color=bg:-1,bg+:-1,gutter:-1)
 [[ -z "$selected_pkg" ]] && exit 0
 
 # Temp file for symbol list + cleanup on exit
@@ -41,7 +41,7 @@ done >"$symbols_file"
 
 # Build go doc command depending on symbol selection
 if [[ -s $symbols_file ]]; then
-  symbol=$(sort -u "$symbols_file" | fzf --prompt="Symbol in $selected_pkg (Enter to skip) > ")
+  symbol=$(sort -u "$symbols_file" | fzf --prompt="Symbol in $selected_pkg (Enter to skip) > " --color=bg:-1,bg+:-1,gutter:-1)
   if [[ -n $symbol ]]; then
     godoc_cmd=(go doc "$selected_pkg.$symbol")
   else

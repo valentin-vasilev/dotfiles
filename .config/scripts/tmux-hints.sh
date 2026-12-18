@@ -39,7 +39,8 @@ printf '%s\n' "$DEDUPED" | fzf \
   --prompt="hint > " \
   --header="<enter> act  <esc> cancel" \
   --no-sort \
-  --layout=reverse > /tmp/tmux-hints-selected || true
+  --layout=reverse \
+  --color=bg:-1,bg+:-1,gutter:-1 > /tmp/tmux-hints-selected || true
 
 SELECTED=$(cat /tmp/tmux-hints-selected)
 SELECTED=${SELECTED%$'\n'}

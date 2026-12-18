@@ -6,6 +6,6 @@ done |
   sed -E 's#.*/([^/]+)\.[0-9]+.*$#\1#' |
   sort -u |
   while IFS= read -r cmd; do command -v "$cmd" &>/dev/null && printf '%s\n' "$cmd"; done |
-  fzf)
+  fzf --color=bg:-1,bg+:-1,gutter:-1)
 
 [[ -n "$choice" ]] && exec man "$choice"

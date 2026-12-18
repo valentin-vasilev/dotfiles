@@ -5,7 +5,7 @@ PROJECT_DIRS=("$HOME/code" "$HOME/dotfiles")
 set -euo pipefail
 
 selected=$(
-  find "${PROJECT_DIRS[@]}" -mindepth 1 -maxdepth 1 -type d | sed -E "s|$HOME/||g" | fzf --prompt="Select project:"
+  find "${PROJECT_DIRS[@]}" -mindepth 1 -maxdepth 1 -type d | sed -E "s|$HOME/||g" | fzf --prompt="Select project:" --color=bg:-1,bg+:-1,gutter:-1
 )
 
 # Exit if nothing selected

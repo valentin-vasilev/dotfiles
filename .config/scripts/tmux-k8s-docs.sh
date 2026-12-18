@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-mode=$(printf 'API Reference\nConcepts / Tasks / Tutorials' | fzf --prompt="k8s docs > ")
+mode=$(printf 'API Reference\nConcepts / Tasks / Tutorials' | fzf --prompt="k8s docs > " --color=bg:-1,bg+:-1,gutter:-1)
 [[ -z "$mode" ]] && exit 0
 
 if [[ "$mode" == "API Reference" ]]; then
-  url=$(cat <<'EOF' | fzf --prompt="resource > " | awk '{print $NF}'
+  url=$(cat <<'EOF' | fzf --prompt="resource > " --color=bg:-1,bg+:-1,gutter:-1 | awk '{print $NF}'
 Pod                          https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/
 Deployment                   https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/deployment-v1/
 StatefulSet                  https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/stateful-set-v1/
@@ -37,7 +37,7 @@ CustomResourceDefinition     https://kubernetes.io/docs/reference/kubernetes-api
 EOF
 )
 else
-  url=$(cat <<'EOF' | fzf --prompt="topic > " | awk '{print $NF}'
+  url=$(cat <<'EOF' | fzf --prompt="topic > " --color=bg:-1,bg+:-1,gutter:-1 | awk '{print $NF}'
 Pods                         https://kubernetes.io/docs/concepts/workloads/pods/
 Deployments                  https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 StatefulSets                 https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/

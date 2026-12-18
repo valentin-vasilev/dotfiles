@@ -4,9 +4,9 @@ set -euo pipefail
 
 KUBECONFIG_DIR="$HOME/.kubeconfigs"
 
-selected=$(find "$KUBECONFIG_DIR" -type f -name "*.yaml" |
+selected=$(find -L "$KUBECONFIG_DIR" -type f -name "*.yaml" |
   sed "s|$KUBECONFIG_DIR/||" |
-  fzf --header 'Select Kubeconfig')
+  fzf --header 'Select Kubeconfig' --color=bg:-1,bg+:-1,gutter:-1)
 
 if [[ -z "$selected" ]]; then
   echo "No kubeconfig selected." >&2

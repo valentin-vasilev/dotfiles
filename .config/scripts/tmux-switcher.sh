@@ -12,6 +12,7 @@ fi
 
 session=$("$SCRIPT" --list | fzf \
   --prompt="Select tmux session: " \
+  --color=bg:-1,bg+:-1,gutter:-1 \
   --bind="ctrl-d:execute-silent(tmux kill-session -t \$(echo {} | awk '{print \$NF}'))+reload($SCRIPT --list)" |
   awk '{print $NF}')
 
